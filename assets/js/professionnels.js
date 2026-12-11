@@ -1,6 +1,6 @@
 // Espace professionnels : catalogues, showroom, parcours de prise de rendez-vous.
-import { $, $$, brancherFormulaire, observer } from './site.js?v=20261101g';
-import { CATALOGUES, CONTACT } from './donnees.js?v=20261101g';
+import { $, $$, brancherFormulaire, observer } from './site.js?v=20261211a';
+import { CATALOGUES, CONTACT } from './donnees.js?v=20261211a';
 
 // ---------- catalogues ----------
 const liste = $('#liste-catalogues');

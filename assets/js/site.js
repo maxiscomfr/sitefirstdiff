@@ -1,5 +1,5 @@
 // Comportements communs : en-tête, pied de page, apparitions, photos, visionneuse, formulaires.
-import { CONTACT, AVIS, REALISATIONS, CERTIFICATIONS, itineraire, photo, photoDistante, PHOTOS_LOCALES, VILLES } from './donnees.js?v=20261101g';
+import { CONTACT, AVIS, REALISATIONS, CERTIFICATIONS, itineraire, photo, photoDistante, PHOTOS_LOCALES, VILLES } from './donnees.js?v=20261211a';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -37,7 +37,10 @@ function entete() {
     const o = document.body.classList.toggle('menu-ouvert');
     burger.setAttribute('aria-expanded', o);
   });
-  $$('.nav a', el).forEach((a) => a.addEventListener('click', () => document.body.classList.remove('menu-ouvert')));
+  const fermer = () => { document.body.classList.remove('menu-ouvert'); burger.setAttribute('aria-expanded', 'false'); };
+  $$('.nav a', el).forEach((a) => a.addEventListener('click', fermer));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-ouvert')) { fermer(); burger.focus(); } });
+  matchMedia('(min-width: 901px)').addEventListener('change', (m) => { if (m.matches) fermer(); });
   const fixe = document.body.classList.contains('page-config');
   const maj = () => el.classList.toggle('defile', fixe || scrollY > 40);
   addEventListener('scroll', maj, { passive: true }); maj();
