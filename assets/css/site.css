@@ -89,8 +89,17 @@ p { margin: 0 0 1em; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--marge);
   transition: background .5s, height .5s var(--ease), border-color .5s; border-bottom: 1px solid transparent;
 }
-.entete.defile { background: rgba(10,10,10, .82); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); height: 70px; border-color: var(--ligne); }
-.clair .entete.defile { background: rgba(255,255,255, .86); border-color: var(--ligne-sombre); }
+/* Le fond flouté est porté par un pseudo-élément : un backdrop-filter posé sur .entete elle-même
+   en ferait le bloc conteneur du menu mobile (position: fixed), qui serait alors rogné à 70 px de haut
+   et sans fond dès qu'on a défilé. */
+.entete::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: rgba(10,10,10, .94); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.clair .entete::before { background: rgba(255,255,255, .92); }
+.entete.defile::before { opacity: 1; }
+.entete.defile { height: 70px; border-color: var(--ligne); }
+.clair .entete.defile { border-color: var(--ligne-sombre); }
 .marques { display: flex; align-items: center; gap: 18px; }
 .marques img { height: 22px; width: auto; }
 .marques .x { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--or-clair); line-height: 1; }
@@ -441,10 +450,12 @@ section { position: relative; }
 }
 @media (max-width: 900px) {
   body { font-size: 16px; }
-  .nav { position: fixed; inset: 0; flex-direction: column; justify-content: center; gap: 26px; background: var(--noir); opacity: 0; pointer-events: none; transition: opacity .5s; }
+  .nav { position: fixed; inset: 0; flex-direction: column; justify-content: center; justify-content: safe center; padding: 90px 0 40px; gap: 26px; background: var(--noir); opacity: 0; pointer-events: none; transition: opacity .5s; }
   .clair .nav { background: var(--ivoire); }
   .nav a { font-size: 15px; }
-  .menu-ouvert .nav { opacity: 1; pointer-events: auto; }
+  .menu-ouvert .nav { opacity: 1; pointer-events: auto; overflow-y: auto; overscroll-behavior: contain; }
+  html:has(body.menu-ouvert), body.menu-ouvert { overflow: hidden; }
+  .marques { position: relative; z-index: 2; }
   .burger { display: block; z-index: 2; }
   .entete { height: 70px; }
   .marques img { height: 18px; } .marques .armony { height: 16px; }
@@ -831,8 +842,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .clair .page-simple p, .clair .page-simple li { color: #333; }
 .clair .a-completer { background: rgba(0, 0, 0, .08); color: #8a3b12; }
 .clair .lien-evitement { background: var(--noir); color: var(--ivoire); }
-.entete.defile { background: rgba(10, 10, 10, .94); }
-.clair .entete.defile { background: rgba(255, 255, 255, .92); }
 .clair .btn.plein, .section-claire .btn.plein { background: var(--noir); border-color: var(--noir); color: var(--ivoire); }
 .clair .btn.plein::before, .section-claire .btn.plein::before { background: var(--ivoire); }
 .clair .btn.plein:hover, .section-claire .btn.plein:hover { color: var(--noir); }
